@@ -8,7 +8,9 @@ MemVerse 是一个面向 **Brainary_Robot** 的长期记忆系统，支持多模
 
 - 多模态记忆写入（`POST /insert`）
 - 长期记忆检索问答（`POST /query`）
+- 一键清空记忆库（`POST /reset`）
 - 情景记忆（episodic）与语义记忆（semantic）并行检索
+- **记忆对齐机制**：具备“物体恒存性”追踪能力，能够在由于环境刷新等原因导致物品 ID 发生变化时，依然通过比对物品的物理属性与动态状态完成历史实体对齐。
 
 ## 运行环境
 
@@ -51,6 +53,12 @@ curl -X POST "http://127.0.0.1:8000/insert" \
 ```bash
 curl -X POST "http://127.0.0.1:8000/query" \
   -F "query=What's on the table?" 
+```
+
+### 3) 清空记忆：`POST /reset`
+
+```bash
+curl -X POST "http://127.0.0.1:8000/reset"
 ```
 
 ## 目录结构（核心）
